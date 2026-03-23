@@ -1,0 +1,39 @@
+/* Minimal Modern Dark Theme - No Glow Effects */
+
+.auth-card {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.auth-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #FFF2EF;
+}
+
+.auth-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.auth-input:focus {
+  border-color: rgba(247, 165, 165, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+
+.auth-btn {
+  background: rgba(247, 165, 165, 0.2);
+  border: 1px solid rgba(247, 165, 165, 0.3);
+  color: white;
+}
+
+.auth-btn:hover {
+  background: rgba(247, 165, 165, 0.3);
+  border-color: rgba(247, 165, 165, 0.5);
+}
+
+.auth-btn:active {
+  transform: scale(0.98);
+}

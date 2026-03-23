@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import '~leaflet/dist/leaflet.css';
+
+/* Mobile Optimizations for Low-End Devices */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Prevent text size adjustment on iOS */
+html {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Smooth scrolling for better performance on low-end devices */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Optimize rendering for low-end devices */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Reduce repaints */
+  transform: translateZ(0);
+  will-change: scroll-position;
+}
+
+/* Image optimization */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  /* Lazy loading support */
+  loading: lazy;
+}
+
+/* Print color adjustment for all browsers */
+* {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Touch-friendly tap targets (minimum 44x44px) */
+button, a, input[type="button"], input[type="submit"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Prevent pull-to-refresh on mobile */
+body {
+  overscroll-behavior-y: contain;
+}
+
+/* Optimize canvas and animations */
+canvas, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Performance optimization - use GPU acceleration sparingly */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Prevent layout shifts */
+.aspect-ratio-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* Mobile-specific styles */
+@media (max-width: 768px) {
+  /* Reduce font sizes for better fit */
+  body {
+    font-size: 14px;
+  }
+  
+  /* Optimize touch interactions */
+  input, select, textarea {
+    font-size: 16px; /* Prevents iOS zoom */
+    touch-action: manipulation;
+  }
+  
+  /* Reduce shadow complexity for better performance */
+  .shadow-lg,
+  .shadow-xl,
+  .shadow-2xl {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+}
+
+body { @apply bg-dark-bg text-accent; background:#181C14; min-height:100vh; }
+.dark body { @apply bg-dark-bg text-accent; background:#181C14; }
+
+/* Utility surface classes */
+.surface {
+  @apply bg-dark-surface text-accent rounded; /* dark default */
+}
+
+/* Buttons */
+.btn-primary {
+  @apply px-4 py-2 rounded font-semibold transition-colors;
+  background-color: #697565; /* dark muted */
+  color: #ECDFCC;
+}
+.btn-primary:hover { background-color: #3C3D37; }
+
+/* Theme-aware contrast utility */
+.contrast-text { color:#ECDFCC; }
+
+/* Disable animations on low-end devices or when user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+    background-size: 80vmax 60vmax;
+  }
+}
+
+/* For devices with limited resources, simplify background */
+@media (max-width: 768px) {
+  body {
+    /* Simpler gradient for mobile/low-end devices */
+    background-image: linear-gradient(to bottom, rgba(148, 0, 211, 0.1) 0%, transparent 50%);
+  }
+}
+
+@keyframes gradient-spread {
+  from {
+    background-size: 0% 0%;
+  }
+  to {
+    background-size: 80vmax 60vmax; /* Spreads more horizontally */
+  }
+}
+
+.marker-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  background: #c30b0b;
+  position: absolute;
+  transform: rotate(-45deg);
+  left: 50%;
+  top: 50%;
+  margin: -15px 0 0 -15px;
+}
+.marker-pin::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  margin: 8px 0 0 8px;
+  background: #fff;
+  position: absolute;
+  border-radius: 50%;
+}
+
+
+
+.navbar-blur {
+  background-color: rgba(0, 0, 0, 0.5); /* More transparent Black */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.navbar-blur a {
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Ensure navbar stays fixed at top when scrolling */
+nav.navbar-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  width: 100%;
+}
+
+/* Navbar Logo Glow Effect */
+.navbar-logo-glow {}
+.navbar-logo-image { filter:none; }
+.navbar-logo-image:hover { filter:none; }
+.navbar-logo-text { text-shadow:none; }
+.navbar-logo-glow:hover .navbar-logo-text { text-shadow:none; }
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 12px; /* Thick scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: #080808; /* Match dark background */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #ECDFCC; /* Theme accent color */
+  border-radius: 0; /* Square theme */
+  border: 3px solid #080808; /* Border to match background */
+}
+
+/* For Firefox */
+html {
+  scrollbar-width: auto; /* auto | thin | none */
+  scrollbar-color: #ECDFCC #080808; /* thumb color track color */
+}
